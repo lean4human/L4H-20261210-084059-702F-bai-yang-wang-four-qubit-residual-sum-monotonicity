@@ -9,5 +9,35 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-084059-702F-bai-yang-wang-four-qubit-residual-sum-monotonicity",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For a normalized four-qubit pure state $\\psi$, label the qubits $A,B,C,D$. Let $\\tau_k$ be the linear entropy of the one-qubit reduction at $k$ and $C_{pq}$ the Wootters concurrence of the two-qubit reduction at $\\{p,q\\}$. Define the residual-correlation sum in Eq. (7) by\n$$M(\\psi)=\\sum_{k\\in\\{A,B,C,D\\}}\\tau_k-2\\sum_{p<q}C_{pq}^2,$$\nwhere the second sum runs over the six unordered pairs.\n\nBai, Yang, and Wang conjectured that $M$ is an entanglement monotone. In the one-step formulation, for every such $\\psi$ and every finite complete instrument on qubit $A$, let $p_j$ and $\\phi_j$ be its outcome probabilities and normalized post-measurement pure states. The conjectured inequality is\n$$\\sum_{j:p_j>0}p_jM(\\phi_j)\\le M(\\psi).$$\nThe sum $M$ is invariant under qubit permutations, so testing the one-step inequality on $A$ covers each choice of qubit.",
+          "title": "Bai–Yang–Wang conjecture on the monotonicity of the four-qubit residual-correlation sum",
+          "value": "The sum is computable from the one- and two-qubit reductions. The authors proposed its average per qubit, $M/4$, as a measure of multipartite entanglement in Eq. (8)."
+        },
+        "zh": {
+          "statement": "设 $\\psi$ 为归一化的四量子比特纯态，四个比特记为 $A,B,C,D$。记 $\\tau_k$ 为比特 $k$ 的约化态的线性熵，$C_{pq}$ 为比特对 $\\{p,q\\}$ 的约化态的 Wootters 并发度。式 (7) 定义的残余关联之和为\n$$M(\\psi)=\\sum_{k\\in\\{A,B,C,D\\}}\\tau_k-2\\sum_{p<q}C_{pq}^2,$$\n其中第二个求和遍及六个无序比特对。\n\nBai、Yang 与 Wang 猜想 $M$ 是纠缠单调量。其单步表述为，对每个这样的 $\\psi$ 及作用在比特 $A$ 上的任意有限完备测量，记 $p_j$ 为第 $j$ 个结果的概率，$\\phi_j$ 为相应的归一化测后纯态。猜想断言\n$$\\sum_{j:p_j>0}p_jM(\\phi_j)\\le M(\\psi).$$\n交换比特标签不改变 $M$，因此在比特 $A$ 上检验这条单步不等式即可覆盖所有比特。",
+          "title": "Bai–Yang–Wang 关于四量子比特残余关联之和的单调性猜想",
+          "value": "残余关联之和可由单比特和双比特约化态算出。作者在式 (8) 中提出以每比特平均值 $M/4$ 衡量多体纠缠。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Yan-Kui Bai",
+          "Dong Yang",
+          "Z. D. Wang"
+        ],
+        "locator": "§II.C, p. 4, Eq. (7) and the next paragraph beginning “Nevertheless, we conjecture that the correlation M is an entanglement monotone”.",
+        "path": "README.md",
+        "prior_credit": "Bai, Yang, and Wang posed the conjecture in their 2007 paper. TrureTuring gives a formal counterexample in the cited fixed Lean declaration, using a normalized four-qubit pure state and a complete two-outcome instrument on qubit A.",
+        "revision": "20c34b75d2712d50459789dc680ad2dba69c4cea",
+        "sha256": "10640d40641c128fecce6bc3eb2ef0bd4eea56f369bc3ce2a6f7f69dc2d944be"
+      },
+      "state": "preparing",
+      "target_digest": "ddc58aab6ff280dc516dff001a1c790a86c261d6995a5be0ad687f267127567f"
+    }
+  }
 }
