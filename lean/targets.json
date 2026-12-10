@@ -24,6 +24,30 @@
           "value": "残余关联之和可由单比特和双比特约化态算出。作者在式 (8) 中提出以每比特平均值 $M/4$ 衡量多体纠缠。"
         }
       },
+      "review": {
+        "boundary_cases": "The identity instrument permits equality. Zero-weight outcomes contribute zero, including those from zero Kraus matrices. Rank-deficient reductions retain zero eigenvalues with their multiplicities.",
+        "correspondence": {
+          "conclusion": "The sum of the probability-weighted output residual sums is at most the initial residual sum.",
+          "correspondence": "The paper uses p > q and the target uses p < q for the same unordered pairs. Permutation invariance gives the choice of A. Omitting zero probabilities agrees with the conditional Lean summand.",
+          "definitions": "The target gives partial traces of the pure-state projector, linear entropy with factor two, Wootters concurrence from the spin-flip product, and the Eq. (7) sum.",
+          "hypotheses": "The vector has unit norm in the complex four-qubit space, and the finite single-qubit Kraus family satisfies the completeness identity.",
+          "reviewer": "site-review-UJQdrvQjWmZRcPaNwVSqpFY_tgXL6R4a8oz-APWLiQE",
+          "scope": "This is the four-qubit sum and its equivalent scaling in Eq. (8). The other correlation candidates and the general N-qubit Eq. (9) question retain their separate manuscript coordinates.",
+          "source_statement": "The frozen README records the conjecture in arXiv:quant-ph/0703098v2, p. 4, Section II.C after Eq. (7). Section II and p. 3 give its definitions and the local averaging convention."
+        },
+        "dependencies": "The target imports Mathlib and defines the reductions, spin flip and local action explicitly. The distinct solution imports the pinned TrureTuring result, and proof verification belongs to topic CI.",
+        "domains": "States are complex amplitude vectors indexed by the sixteen bit strings. Kraus operators are complex two-by-two matrices, with a finite outcome index, and residual sums and probabilities are real.",
+        "evidence": {
+          "audit_sha256": "78319314cf7925688f28ce88a3b2a3a9100173671de32cfe0fd94c9943fa8fd7",
+          "owner_pull_request": 1,
+          "proposal_sha256": "120682dc8773eaab01dd1739c063a30264fb3a498489520ac5f8f59147308f05"
+        },
+        "nonvacuity": "A computational basis vector and the identity instrument satisfy both hypotheses. The cited upstream declaration also instantiates them with a normalized four-qubit state and a complete two-outcome instrument.",
+        "preparer": "site-publication-20c34b75d2712d50459789dc680ad2dba69c4cea",
+        "reviewer": "site-review-UJQdrvQjWmZRcPaNwVSqpFY_tgXL6R4a8oz-APWLiQE",
+        "source_sha256": "10640d40641c128fecce6bc3eb2ef0bd4eea56f369bc3ce2a6f7f69dc2d944be",
+        "target_digest": "ddc58aab6ff280dc516dff001a1c790a86c261d6995a5be0ad687f267127567f"
+      },
       "source": {
         "authors": [
           "Yan-Kui Bai",
@@ -36,7 +60,7 @@
         "revision": "20c34b75d2712d50459789dc680ad2dba69c4cea",
         "sha256": "10640d40641c128fecce6bc3eb2ef0bd4eea56f369bc3ce2a6f7f69dc2d944be"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "ddc58aab6ff280dc516dff001a1c790a86c261d6995a5be0ad687f267127567f"
     }
   }
