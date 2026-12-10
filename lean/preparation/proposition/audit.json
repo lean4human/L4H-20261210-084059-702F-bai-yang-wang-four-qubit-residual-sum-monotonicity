@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Zero amplitudes are allowed in any positions, and the squared-norm equation excludes the zero vector.",
+      "clause": "normalized-four-qubit-input",
+      "conclusion": "Every vector satisfying the norm equation must satisfy the subsequent measurement inequality for every complete instrument.",
+      "definitions": "The computational basis identifies that function type with the tensor product of four complex two-dimensional spaces.",
+      "dependencies": "The finite sums of complex norm squares use the standard orthonormal computational basis of the four labeled factors.",
+      "hypotheses": "The antecedent imposes unit squared norm on the amplitudes and therefore makes the input a normalized pure state.",
+      "nonvacuity": "A computational basis vector with a single amplitude equal to one is an admissible initial state.",
+      "quantifiers": "The initial vector ranges over all functions from the sixteen four-bit basis words to the complex numbers.",
+      "scope_and_credit": "Section II of Bai, Yang, and Wang studies pure four-qubit states, and Section II.C applies the conjecture to that same domain.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Singleton and distinct-pair reductions have dimensions two and four respectively, including reductions of deficient rank.",
+      "clause": "reduced-density-matrices",
+      "conclusion": "Summing over a shared complementary basis index produces the reduced matrix on precisely the retained subsystem.",
+      "definitions": "The product of an amplitude and the conjugate of the other amplitude is an entry of the rank-one density matrix.",
+      "dependencies": "Outside and join split a full bit string into retained and complementary substrings, and partialTraceRight sums over the complement.",
+      "hypotheses": "The input and the positive-probability output vectors are normalized, so their full density matrices have trace one.",
+      "nonvacuity": "On a product basis input the complementary trace leaves the rank-one projector onto the retained basis word.",
+      "quantifiers": "The same reduction is used at each singleton and at each of the six distinct unordered qubit pairs.",
+      "scope_and_credit": "Section II uses the one-qubit and two-qubit reduced states of the four-qubit pure state in its definitions of the correlations.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A pure one-qubit reduction gives zero, and a maximally mixed one-qubit reduction gives one.",
+      "clause": "linear-entropy",
+      "conclusion": "The Lean expression gives twice one minus the purity, exactly the normalization in the paper and the manuscript.",
+      "definitions": "The square is a matrix product, and trace of that square is the purity of the single-qubit reduced state.",
+      "dependencies": "The singleton call to reducedState supplies the matrix on which Mathlib trace and real part are evaluated.",
+      "hypotheses": "A single-qubit reduction of a normalized pure state is Hermitian, so the trace of its square is real.",
+      "nonvacuity": "Both a product basis state and the single-qubit marginal of a four-qubit GHZ state supply admissible reductions.",
+      "quantifiers": "The entropy is evaluated for every one of the four qubits in the input and each positive-probability output.",
+      "scope_and_credit": "The factor of two is the linear entropy convention given in Section II, immediately below Eq. (2).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The root list includes repeated and zero eigenvalues, so rank deficiency and ties preserve the formula. All four getD indices exist for the two-qubit matrix over the complex numbers.",
+      "clause": "pair-concurrence",
+      "conclusion": "The characteristic polynomial of the four-dimensional complex matrix supplies four roots with multiplicity, whose real parts give the displayed four eigenvalues in decreasing order.",
+      "definitions": "The spin flip conjugates entries and multiplies by the two-factor Pauli Y tensor on both sides. Lean takes the sorted roots with multiplicity and truncates the square-root difference at zero.",
+      "dependencies": "The target forms Pauli Y as i times XZ, uses matrix map star for entrywise conjugation, and applies charpoly.roots, sort and Real.sqrt to the spin-flipped product.",
+      "hypotheses": "The reduced matrix and its spin flip are positive semidefinite. Their product has the eigenvalues of the positive semidefinite sandwich by the square root of the reduction, using equality of the characteristic polynomials of AB and BA.",
+      "nonvacuity": "A computational-basis product state yields a pair reduction with zero concurrence, while a Bell pair tensored with a basis state on the other qubits yields concurrence one for the Bell pair.",
+      "quantifiers": "The residual sum calls the concurrence at every pair of distinct qubits selected by the strict order p < q.",
+      "scope_and_credit": "Section II on p. 2 after Eq. (4) attributes the concurrence formula to Wootters in reference [10]. The manuscript makes zero eigenvalues explicit for rank-deficient reductions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Diagonal pairs and the unused orientation of distinct pairs contribute zero in the Lean double sum.",
+      "clause": "residual-correlation-sum",
+      "conclusion": "The strict order p < q selects the same unordered pairs as the opposite order in Eq. (7), since the pair reduction in Lean is indexed by the set {p,q}.",
+      "definitions": "The residual sum subtracts two times each squared concurrence from the sum of the four one-qubit linear entropies.",
+      "dependencies": "The formula uses the previously defined linearEntropy and concurrence functions and the finite order on Fin 4.",
+      "hypotheses": "Both sums evaluate the reductions of the same pure state. Every pair that enters has distinct endpoints.",
+      "nonvacuity": "The sum is defined for every normalized input and, for example, takes value zero on a fully separable computational basis input.",
+      "quantifiers": "The first finite sum covers all four qubits, and the second covers all six unordered pairs exactly once.",
+      "scope_and_credit": "Section II.C, p. 4, Eq. (7) defines M as the sum of the four residuals. Eq. (8) divides it by the positive constant four and preserves the inequality.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty family does not satisfy completeness because the zero matrix differs from the identity. Zero Kraus operators may occur in a complete family.",
+      "clause": "finite-complete-single-qubit-instrument",
+      "conclusion": "Every complete finite instrument on qubit A is subject to the inequality, with each Kraus outcome tracked individually.",
+      "definitions": "Conjugate transpose is the Kraus adjoint, matrix one is the two-dimensional identity, and localOp at zero acts as the identity on the three other factors.",
+      "dependencies": "Target lines 34–40 insert each K into the zero coordinate of a tensor of identities, and lines 62–67 apply it to the input vector.",
+      "hypotheses": "The equation summing the adjoint products to the identity imposes completeness and preserves total probability.",
+      "nonvacuity": "The one-outcome identity instrument and a two-outcome family of orthogonal coordinate projectors both satisfy completeness.",
+      "quantifiers": "After the normalized input is fixed, the proposition quantifies over every natural number of outcomes and every family of complex two-by-two matrices indexed by that finite type.",
+      "scope_and_credit": "Section II.A uses a complete two-outcome measurement on A and explains finite sequences of local measurements. The general finite family captures the pure-state single-party step used in Section II.C.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero-probability outcomes contribute the literal zero branch, which agrees with omission from the manuscript sum. Probability one needs no rescaling.",
+      "clause": "outcome-probabilities-and-normalization",
+      "conclusion": "The branch with nonzero probability contributes the probability multiplied by M evaluated on the corresponding normalized output.",
+      "definitions": "Matrix-vector multiplication gives the unnormalized output, its squared norm gives the weight, and the inverse square root rescales the vector to unit norm.",
+      "dependencies": "The matrix-vector action depends on localOp, and Real.sqrt and complex scalar multiplication implement normalization in the nonzero branch.",
+      "hypotheses": "The probability is a finite sum of nonnegative norm squares and the completeness equation gives total probability one.",
+      "nonvacuity": "For the identity instrument the unique outcome has probability one, the output equals the input, and the weighted value is M of the input.",
+      "quantifiers": "The summand treats each outcome of the universally quantified finite instrument with its own probability and output state.",
+      "scope_and_credit": "Section II.A, p. 3 gives the outcome normalizer and normalized pure vector. Section II.C uses the same probability weights to compare values of M.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The relation is weak and admits equality for identity measurements. Zero-probability branches add zero in the Lean sum.",
+      "clause": "average-nonincreasing",
+      "conclusion": "The proposition asserts that the average output is at most the input. A strict increase for a single complete instrument on A refutes that universal claim and the paper conjecture.",
+      "definitions": "The left side is the finite probability-weighted expectation of the same residual sum that appears on the input side.",
+      "dependencies": "The inequality uses residualSum and the local outcome construction. In a finite sequence of pure-state local steps, iterated conditional averaging transfers the one-step bound to the full sequence.",
+      "hypotheses": "Unit normalization and local completeness are the only assumptions. A qubit permutation preserves M and moves a chosen measured party to A.",
+      "nonvacuity": "The identity measurement is a valid equality instance, and the fixed upstream theorem exhibits a valid two-outcome instance with strict increase.",
+      "quantifiers": "The inequality applies to every unit four-qubit vector and every finite complete Kraus family on the fixed qubit A.",
+      "scope_and_credit": "Bai, Yang, and Wang pose the conjecture in Section II.C after Eq. (7) and invoke permutation invariance. Eq. (6) concerns the single residual M_A. TrureTuring supplies the separate formal refutation.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "120682dc8773eaab01dd1739c063a30264fb3a498489520ac5f8f59147308f05",
+  "repository": "lean4human/L4H-20261210-084059-702F-bai-yang-wang-four-qubit-residual-sum-monotonicity",
+  "reviewer_operation": "site-review-UJQdrvQjWmZRcPaNwVSqpFY_tgXL6R4a8oz-APWLiQE",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen README original statement and definitions supply all eight audited clauses, each anchored verbatim to that manuscript and the frozen Lean file. The p. 2 definitions, p. 3 local measurement convention, and p. 4 Eq. (7) and conjecture paragraph account for the complete four-qubit proposition. The choice of qubit A and the zero-outcome convention preserve the quantified average. Appendix examples address individual residuals or the candidate genuine correlations. The Eq. (9) extension is a separate claim. The requested proof obligation is wishpool_target_prop or its negation, and the separate upstream reference gives the negation.",
+  "source_digest": "10640d40641c128fecce6bc3eb2ef0bd4eea56f369bc3ce2a6f7f69dc2d944be",
+  "target_id": "proposition"
+}

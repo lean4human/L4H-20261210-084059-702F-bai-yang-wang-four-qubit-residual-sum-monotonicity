@@ -1,0 +1,119 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For a normalized four-qubit pure state $\\psi$, label the qubits $A,B,C,D$.",
+      "id": "normalized-four-qubit-input",
+      "lean_fragment": "∀ ψ : (Fin 4 → Fin 2) → ℂ, ∑ w, ‖ψ w‖ ^ 2 = 1 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $\\rho_k$ and $\\rho_{pq}$ for the one- and two-qubit reduced density matrices obtained from $\\lvert\\psi\\rangle\\langle\\psi\\rvert$ by partial trace.",
+      "id": "reduced-density-matrices",
+      "lean_fragment": "BaiResidual.partialTraceRight (Matrix.of fun p q : (A → Fin 2) × (BaiResidual.Outside A → Fin 2) =>\n    ψ (BaiResidual.join A p.1 p.2) * star (ψ (BaiResidual.join A q.1 q.2)))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\tau_k=2\\bigl(1-\\operatorname{tr}(\\rho_k^2)\\bigr)",
+      "id": "linear-entropy",
+      "lean_fragment": "2 * (1 - (trace (BaiResidual.reducedState {k} ψ * BaiResidual.reducedState {k} ψ)).re)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "C_{pq}=\\max\\{0,\\sqrt{\\lambda_1}-\\sqrt{\\lambda_2}-\\sqrt{\\lambda_3}-\\sqrt{\\lambda_4}\\},$$\nwhere $\\lambda_1\\ge\\lambda_2\\ge\\lambda_3\\ge\\lambda_4\\ge0$ are the eigenvalues with multiplicity of $\\rho_{pq}(\\sigma_y\\otimes\\sigma_y)\\overline{\\rho_{pq}}(\\sigma_y\\otimes\\sigma_y)$. Here $\\sigma_y=\\begin{pmatrix}0&-i\\\\ i&0\\end{pmatrix}$, and the bar denotes entrywise conjugation in the computational basis.",
+      "id": "pair-concurrence",
+      "lean_fragment": "let l := ((BaiResidual.reducedState {p, q} ψ *\n    BaiResidual.timeReversed {p, q} (BaiResidual.reducedState {p, q} ψ)).charpoly.roots.map\n      Complex.re).sort (· ≥ ·)\n  max (Real.sqrt (l.getD 0 0) - Real.sqrt (l.getD 1 0) - Real.sqrt (l.getD 2 0) -\n    Real.sqrt (l.getD 3 0)) 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Define the residual-correlation sum in Eq. (7) by\n$$M(\\psi)=\\sum_{k\\in\\{A,B,C,D\\}}\\tau_k-2\\sum_{p<q}C_{pq}^2,$$\nwhere the second sum runs over the six unordered pairs.",
+      "id": "residual-correlation-sum",
+      "lean_fragment": "∑ k, BaiResidual.linearEntropy k ψ -\n    2 * ∑ p, ∑ q, if p < q then BaiResidual.concurrence p q ψ ^ 2 else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The instrument is a finite family of $2\\times2$ complex Kraus matrices $K_j$ with $\\sum_j K_j^\\dagger K_j=I_2$. Let $V_j=K_j\\otimes I_{BCD}$.",
+      "id": "finite-complete-single-qubit-instrument",
+      "lean_fragment": "∀ (n : ℕ) (K : Fin n → Matrix (Fin 2) (Fin 2) ℂ), ∑ j, (K j)ᴴ * K j = 1 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Then $p_j=\\|V_j\\psi\\|^2$ and $\\phi_j=V_j\\psi/\\sqrt{p_j}$ for $p_j>0$. Each outcome of probability zero contributes zero.",
+      "id": "outcome-probabilities-and-normalization",
+      "lean_fragment": "∑ j, (if ∑ w, ‖(BaiResidual.localOp (0 : Fin 4) (K j) *ᵥ ψ) w‖ ^ 2 = 0 then 0 else\n        (∑ w, ‖(BaiResidual.localOp (0 : Fin 4) (K j) *ᵥ ψ) w‖ ^ 2) *\n          BaiResidual.residualSum\n            (((Real.sqrt (∑ w, ‖(BaiResidual.localOp (0 : Fin 4) (K j) *ᵥ ψ) w‖ ^ 2))⁻¹ : ℂ) •\n              (BaiResidual.localOp (0 : Fin 4) (K j) *ᵥ ψ)))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The conjectured inequality is\n$$\\sum_{j:p_j>0}p_jM(\\phi_j)\\le M(\\psi).$$\nThe sum $M$ is invariant under qubit permutations, so testing the one-step inequality on $A$ covers each choice of qubit.",
+      "id": "average-nonincreasing",
+      "lean_fragment": "\n              (BaiResidual.localOp (0 : Fin 4) (K j) *ᵥ ψ))) ≤\n        BaiResidual.residualSum ψ",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-20c34b75d2712d50459789dc680ad2dba69c4cea",
+  "reading": {
+    "en": {
+      "contribution": "The frozen proposition formalizes the universally quantified pure-state one-step inequality. The cited TrureTuring declaration supplies a complete two-outcome local instrument that refutes it.",
+      "credit": "Yan-Kui Bai, Dong Yang, and Z. D. Wang posed the conjecture in 2007. The later formal refutation is credited to TrureTuring at commit 1161e97e2525bf5f234321685d4420c8c52f30a4.",
+      "motivation": "The four one-qubit purities and six two-qubit concurrences make the residual sum computable. Eq. (8) proposes its average per qubit as a measure of multipartite entanglement, which would require average nonincrease under local operations.",
+      "statement": "For a normalized four-qubit pure state $\\psi$, label the qubits $A,B,C,D$. Let $\\tau_k$ be the linear entropy of the one-qubit reduction at $k$ and $C_{pq}$ the Wootters concurrence of the two-qubit reduction at $\\{p,q\\}$. Define the residual-correlation sum in Eq. (7) by\n$$M(\\psi)=\\sum_{k\\in\\{A,B,C,D\\}}\\tau_k-2\\sum_{p<q}C_{pq}^2,$$\nwhere the second sum runs over the six unordered pairs.\n\nBai, Yang, and Wang conjectured that $M$ is an entanglement monotone. In the one-step formulation, for every such $\\psi$ and every finite complete instrument on qubit $A$, let $p_j$ and $\\phi_j$ be its outcome probabilities and normalized post-measurement pure states. The conjectured inequality is\n$$\\sum_{j:p_j>0}p_jM(\\phi_j)\\le M(\\psi).$$\nThe sum $M$ is invariant under qubit permutations, so testing the one-step inequality on $A$ covers each choice of qubit.",
+      "title": "Bai–Yang–Wang conjecture on the monotonicity of the four-qubit residual-correlation sum"
+    },
+    "zh": {
+      "contribution": "冻结命题把问题写成对四比特纯态及单方完备测量量化的单步不等式。固定版本的 TrureTuring 声明给出完备的两结果局部测量反例。",
+      "credit": "Yan-Kui Bai、Dong Yang 和 Z. D. Wang 于 2007 年提出猜想。固定提交 1161e97e2525bf5f234321685d4420c8c52f30a4 中的形式化否证归于 TrureTuring。",
+      "motivation": "残余关联之和由四个单比特约化态的纯度和六个双比特约化态的并发度算出。式 (8) 提出把每比特平均值用作多体纠缠量度，因此需要核对局部操作下的平均单调性。",
+      "statement": "设 $\\psi$ 为归一化的四量子比特纯态，四个比特记为 $A,B,C,D$。记 $\\tau_k$ 为比特 $k$ 的约化态的线性熵，$C_{pq}$ 为比特对 $\\{p,q\\}$ 的约化态的 Wootters 并发度。式 (7) 定义的残余关联之和为\n$$M(\\psi)=\\sum_{k\\in\\{A,B,C,D\\}}\\tau_k-2\\sum_{p<q}C_{pq}^2,$$\n其中第二个求和遍及六个无序比特对。\n\nBai、Yang 与 Wang 猜想 $M$ 是纠缠单调量。其单步表述为，对每个这样的 $\\psi$ 及作用在比特 $A$ 上的任意有限完备测量，记 $p_j$ 为第 $j$ 个结果的概率，$\\phi_j$ 为相应的归一化测后纯态。猜想断言\n$$\\sum_{j:p_j>0}p_jM(\\phi_j)\\le M(\\psi).$$\n交换比特标签不改变 $M$，因此在比特 $A$ 上检验这条单步不等式即可覆盖所有比特。",
+      "title": "Bai–Yang–Wang 关于四量子比特残余关联之和的单调性猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-084059-702F-bai-yang-wang-four-qubit-residual-sum-monotonicity",
+  "review_scope": {
+    "boundary_cases": "The identity instrument permits equality. Zero-weight outcomes contribute zero, including those from zero Kraus matrices. Rank-deficient reductions retain zero eigenvalues with their multiplicities.",
+    "correspondence": {
+      "conclusion": "The sum of the probability-weighted output residual sums is at most the initial residual sum.",
+      "correspondence": "The paper uses p > q and the target uses p < q for the same unordered pairs. Permutation invariance gives the choice of A. Omitting zero probabilities agrees with the conditional Lean summand.",
+      "definitions": "The target gives partial traces of the pure-state projector, linear entropy with factor two, Wootters concurrence from the spin-flip product, and the Eq. (7) sum.",
+      "hypotheses": "The vector has unit norm in the complex four-qubit space, and the finite single-qubit Kraus family satisfies the completeness identity.",
+      "reviewer": "site-review-UJQdrvQjWmZRcPaNwVSqpFY_tgXL6R4a8oz-APWLiQE",
+      "scope": "This is the four-qubit sum and its equivalent scaling in Eq. (8). The other correlation candidates and the general N-qubit Eq. (9) question retain their separate manuscript coordinates.",
+      "source_statement": "The frozen README records the conjecture in arXiv:quant-ph/0703098v2, p. 4, Section II.C after Eq. (7). Section II and p. 3 give its definitions and the local averaging convention."
+    },
+    "dependencies": "The target imports Mathlib and defines the reductions, spin flip and local action explicitly. The distinct solution imports the pinned TrureTuring result, and proof verification belongs to topic CI.",
+    "domains": "States are complex amplitude vectors indexed by the sixteen bit strings. Kraus operators are complex two-by-two matrices, with a finite outcome index, and residual sums and probabilities are real.",
+    "nonvacuity": "A computational basis vector and the identity instrument satisfy both hypotheses. The cited upstream declaration also instantiates them with a normalized four-qubit state and a complete two-outcome instrument.",
+    "preparer": "site-publication-20c34b75d2712d50459789dc680ad2dba69c4cea",
+    "reviewer": "site-review-UJQdrvQjWmZRcPaNwVSqpFY_tgXL6R4a8oz-APWLiQE",
+    "source_sha256": "10640d40641c128fecce6bc3eb2ef0bd4eea56f369bc3ce2a6f7f69dc2d944be",
+    "target_digest": "ddc58aab6ff280dc516dff001a1c790a86c261d6995a5be0ad687f267127567f"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Yan-Kui Bai",
+      "Dong Yang",
+      "Z. D. Wang"
+    ],
+    "locator": "§II.C, p. 4, Eq. (7) and the next paragraph beginning “Nevertheless, we conjecture that the correlation M is an entanglement monotone”.",
+    "path": "README.md",
+    "prior_credit": "Bai, Yang, and Wang posed the conjecture in their 2007 paper. TrureTuring gives a formal counterexample in the cited fixed Lean declaration, using a normalized four-qubit pure state and a complete two-outcome instrument on qubit A.",
+    "revision": "20c34b75d2712d50459789dc680ad2dba69c4cea",
+    "sha256": "10640d40641c128fecce6bc3eb2ef0bd4eea56f369bc3ce2a6f7f69dc2d944be"
+  },
+  "source_digest": "10640d40641c128fecce6bc3eb2ef0bd4eea56f369bc3ce2a6f7f69dc2d944be",
+  "sources": {
+    "README.md": {
+      "sha256": "10640d40641c128fecce6bc3eb2ef0bd4eea56f369bc3ce2a6f7f69dc2d944be"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Matrix Polynomial\nopen scoped BigOperators Matrix\n\nabbrev BaiResidual.Outside {N : ℕ} (A : Finset (Fin N)) : Type :=\n  {i : Fin N // i ∉ A}\n\ndef BaiResidual.join {N : ℕ} (A : Finset (Fin N)) (x : A → Fin 2)\n    (z : BaiResidual.Outside A → Fin 2) : Fin N → Fin 2 :=\n  (Equiv.piEquivPiSubtypeProd (· ∈ A) (fun _ => Fin 2)).symm (x, z)\n\nnoncomputable def BaiResidual.partialTraceRight {A B : Type*} [Fintype B]\n    (joint : Matrix (A × B) (A × B) ℂ) : Matrix A A ℂ :=\n  fun a c => ∑ b, joint (a, b) (c, b)\n\n/-- The reduced density matrix on the qubits indexed by A. -/\nnoncomputable def BaiResidual.reducedState {N : ℕ} (A : Finset (Fin N)) (ψ : (Fin N → Fin 2) → ℂ) :\n    Matrix (A → Fin 2) (A → Fin 2) ℂ :=\n  BaiResidual.partialTraceRight (Matrix.of fun p q : (A → Fin 2) × (BaiResidual.Outside A → Fin 2) =>\n    ψ (BaiResidual.join A p.1 p.2) * star (ψ (BaiResidual.join A q.1 q.2)))\n\ndef BaiResidual.qubitX : Matrix (Fin 2) (Fin 2) ℂ := !![0, 1; 1, 0]\n\ndef BaiResidual.qubitZ : Matrix (Fin 2) (Fin 2) ℂ := !![1, 0; 0, -1]\n\ndef BaiResidual.sigmaYTensor {N : ℕ} (A : Finset (Fin N)) : Matrix (A → Fin 2) (A → Fin 2) ℂ :=\n  Matrix.of fun x y => ∏ i, (Complex.I • (BaiResidual.qubitX * BaiResidual.qubitZ)) (x i) (y i)\n\ndef BaiResidual.timeReversed {N : ℕ} (A : Finset (Fin N)) (ρ : Matrix (A → Fin 2) (A → Fin 2) ℂ) :\n    Matrix (A → Fin 2) (A → Fin 2) ℂ :=\n  BaiResidual.sigmaYTensor A * ρ.map star * BaiResidual.sigmaYTensor A\n\ndef BaiResidual.tensorOp {n : ℕ} (M : Fin n → Matrix (Fin 2) (Fin 2) ℂ) :\n    Matrix (Fin n → Fin 2) (Fin n → Fin 2) ℂ :=\n  Matrix.of fun x y => ∏ i, M i (x i) (y i)\n\nnoncomputable def BaiResidual.localOp {n : ℕ} (j : Fin n) (A : Matrix (Fin 2) (Fin 2) ℂ) :\n    Matrix (Fin n → Fin 2) (Fin n → Fin 2) ℂ :=\n  BaiResidual.tensorOp (Function.update (fun _ : Fin n => (1 : Matrix (Fin 2) (Fin 2) ℂ)) j A)\n\n/-- Twice one minus the purity of the single-qubit reduction. -/\nnoncomputable def BaiResidual.linearEntropy (k : Fin 4) (ψ : (Fin 4 → Fin 2) → ℂ) : ℝ :=\n  2 * (1 - (trace (BaiResidual.reducedState {k} ψ * BaiResidual.reducedState {k} ψ)).re)\n\n/-- Wootters concurrence of the reduction to a pair of distinct qubits. -/\nnoncomputable def BaiResidual.concurrence (p q : Fin 4) (ψ : (Fin 4 → Fin 2) → ℂ) : ℝ :=\n  let l := ((BaiResidual.reducedState {p, q} ψ *\n    BaiResidual.timeReversed {p, q} (BaiResidual.reducedState {p, q} ψ)).charpoly.roots.map\n      Complex.re).sort (· ≥ ·)\n  max (Real.sqrt (l.getD 0 0) - Real.sqrt (l.getD 1 0) - Real.sqrt (l.getD 2 0) -\n    Real.sqrt (l.getD 3 0)) 0\n\n/-- Equation (7) sums the four linear entropies and subtracts twice the six squared concurrences. -/\nnoncomputable def BaiResidual.residualSum (ψ : (Fin 4 → Fin 2) → ℂ) : ℝ :=\n  ∑ k, BaiResidual.linearEntropy k ψ -\n    2 * ∑ p, ∑ q, if p < q then BaiResidual.concurrence p q ψ ^ 2 else 0\n\n/-- The average residual sum after a complete instrument on qubit A is at most its initial value. -/\ndef wishpool_target_prop : Prop :=\n  ∀ ψ : (Fin 4 → Fin 2) → ℂ, ∑ w, ‖ψ w‖ ^ 2 = 1 →\n    ∀ (n : ℕ) (K : Fin n → Matrix (Fin 2) (Fin 2) ℂ), ∑ j, (K j)ᴴ * K j = 1 →\n      ∑ j, (if ∑ w, ‖(BaiResidual.localOp (0 : Fin 4) (K j) *ᵥ ψ) w‖ ^ 2 = 0 then 0 else\n        (∑ w, ‖(BaiResidual.localOp (0 : Fin 4) (K j) *ᵥ ψ) w‖ ^ 2) *\n          BaiResidual.residualSum\n            (((Real.sqrt (∑ w, ‖(BaiResidual.localOp (0 : Fin 4) (K j) *ᵥ ψ) w‖ ^ 2))⁻¹ : ℂ) •\n              (BaiResidual.localOp (0 : Fin 4) (K j) *ᵥ ψ))) ≤\n        BaiResidual.residualSum ψ\n",
+    "state": "preparing",
+    "target_digest": "ddc58aab6ff280dc516dff001a1c790a86c261d6995a5be0ad687f267127567f"
+  },
+  "target_id": "proposition"
+}
